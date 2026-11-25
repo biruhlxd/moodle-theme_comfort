@@ -1,0 +1,483 @@
+// Comfort: the look of the theme, shared with edtechtools.shop. Manrope, an ink hero with soft glows in the brand
+// colours, rounded cards on a soft grey page, and calm, readable surfaces. Every colour comes from Bootstrap's
+// variables and custom properties, so style kits and brand colours follow.
+
+@font-face {
+    font-family: "Manrope";
+    src: url([[font:theme|manrope-variable.woff2]]) format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+$comfort-ink: #0b1220;
+$comfort-ink-2: #0f172a;
+$comfort-soft: #f5f7fb;
+$comfort-line: #e5e7eb;
+$comfort-radius: 1.125rem;
+$comfort-radius-sm: .75rem;
+$comfort-glow: #7c3aed;
+$comfort-link-not: ":not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link)";
+
+// The brand mark: a rounded square in the brand colour with a white spark, as on edtechtools.shop.
+@mixin comfort-mark {
+    background:
+        url([[pix:theme|spark]]) center / 58% no-repeat,
+        linear-gradient(135deg, lighten($primary, 12%), darken($primary, 4%));
+}
+
+// The ink background of heroes: two soft glows in the brand colours and a faint grid fading out from the top.
+@mixin comfort-ink-hero {
+    color: #cbd5e1;
+    background:
+        radial-gradient(60rem 32rem at 88% -8%, rgba($primary, .45), transparent 60%),
+        radial-gradient(50rem 32rem at -8% 108%, rgba($comfort-glow, .32), transparent 60%),
+        linear-gradient(180deg, $comfort-ink, $comfort-ink-2);
+}
+
+@mixin comfort-grid-lines {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+    pointer-events: none;
+}
+
+// Page and type.
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+// The page is soft grey; cards, fields and menus stay on the body colour (white).
+body,
+#page,
+#page.drawers .main-inner {
+    background-color: $comfort-soft;
+}
+
+// Moodle paints the content area and the secondary navigation white, which shows as a lighter box on the grey page.
+#region-main,
+.secondary-navigation .navigation,
+.secondary-navigation .moremenu,
+.secondary-navigation .nav-tabs {
+    background-color: transparent;
+}
+
+:root {
+    --bs-border-color: #{$comfort-line};
+}
+
+h1,
+h2,
+h3,
+h4,
+.h1,
+.h2,
+.h3,
+.h4 {
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+#page-header h1,
+.page-header-headings h1 {
+    font-size: 2.2rem;
+
+    @include media-breakpoint-down(md) {
+        font-size: 1.6rem;
+    }
+}
+
+// Buttons: rounder, a little bolder, and lifted on hover.
+.btn {
+    --bs-btn-font-weight: 600;
+    --bs-btn-border-radius: #{$comfort-radius-sm};
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 .6rem 1.4rem rgba($primary, .3);
+}
+
+.btn-lg {
+    --bs-btn-border-radius: #{$comfort-radius-sm};
+}
+
+// Form fields.
+.form-control,
+.form-select,
+.custom-select {
+    border-radius: .625rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 .25rem rgba($primary, .18);
+}
+
+// Header: white and translucent, with the site name next to a brand mark when the site has no logo.
+.navbar.fixed-top {
+    background-color: rgba(255, 255, 255, .88) !important; /* stylelint-disable-line declaration-no-important */
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid $comfort-line;
+    box-shadow: none;
+}
+
+.navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.navbar .navbar-brand:not(:has(img))::before {
+    content: "";
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .6rem;
+    @include comfort-mark;
+    box-shadow: 0 .4rem 1rem rgba($primary, .3);
+}
+
+.primary-navigation .navigation .nav-link {
+    font-weight: 600;
+    border-radius: .6rem;
+}
+
+// Cards: Moodle's blocks, course cards, sections and activities share the shop's card.
+.card,
+.block.card {
+    border-color: var(--bs-border-color);
+    border-radius: $comfort-radius;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+
+.block .card-title,
+.block h5.card-title {
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+.dashboard-card-deck .dashboard-card,
+.course-card {
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 1.4rem 2.8rem rgba(15, 23, 42, .09);
+    }
+
+    .card-img-top,
+    .card-img {
+        border-radius: 0;
+    }
+
+    .coursename {
+        color: var(--bs-emphasis-color);
+        font-weight: 700;
+        letter-spacing: -.01em;
+
+        &:hover {
+            color: var(--bs-link-color);
+        }
+    }
+
+    .categoryname,
+    .text-muted {
+        font-size: .85rem;
+    }
+}
+
+.course-section.card,
+.course-content .section.main {
+    border-radius: $comfort-radius;
+}
+
+.activity-item {
+    border-radius: $comfort-radius-sm;
+}
+
+.progress {
+    border-radius: 999px;
+}
+
+// Hero region: the shop's ink hero, with the brand's glows; cards inside it stay light.
+.comfort-region--comfort-hero {
+    @include comfort-ink-hero;
+    padding: 2.5rem 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 1.5rem 3rem rgba(2, 6, 23, .18);
+
+    &::before {
+        @include comfort-grid-lines;
+    }
+
+    &::after {
+        inset: -10rem -8rem auto auto;
+        width: 30rem;
+        height: 30rem;
+        background: radial-gradient(circle, rgba($primary, .35), transparent 65%);
+    }
+
+    .comfort-card {
+        border: 0;
+        box-shadow: 0 1.5rem 3rem rgba(2, 6, 23, .35);
+
+        h3,
+        h4,
+        h5,
+        .h4,
+        .h5 {
+            font-weight: 700;
+        }
+    }
+
+    .block {
+        margin-bottom: 0;
+    }
+
+    // Links on the ink background read as quiet buttons rather than underlined text.
+    a:not(.btn) {
+        display: inline-flex;
+        align-items: center;
+        padding: .45rem .95rem;
+        border: 1px solid rgba(255, 255, 255, .28);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .06);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            background: rgba(255, 255, 255, .14);
+        }
+    }
+
+    .comfort-card a:not(.btn) {
+        display: inline;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        color: var(--bs-link-color);
+        font-weight: inherit;
+    }
+
+    .btn-light {
+        --bs-btn-color: #{$comfort-ink};
+    }
+}
+
+.comfort-frontpage-hero {
+    padding: 4.5rem 3.5rem;
+
+    @include media-breakpoint-down(md) {
+        padding: 2.5rem 1.5rem;
+    }
+
+    h2 {
+        color: #fff;
+        font-size: 3.2rem;
+
+        @include media-breakpoint-down(md) {
+            font-size: 2rem;
+        }
+        font-weight: 800;
+        letter-spacing: -.03em;
+        line-height: 1.08;
+        max-width: 18ch;
+    }
+
+    .comfort-frontpage-hero__text {
+        color: #cbd5e1;
+    }
+}
+
+// Course header: the course image as a banner above the title.
+.comfort-course-banner {
+    position: relative;
+    height: 11rem;
+
+    @include media-breakpoint-down(md) {
+        height: 7rem;
+    }
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background-color: $comfort-ink;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 1rem 2rem rgba(2, 6, 23, .12);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 40%, rgba($comfort-ink, .45));
+    }
+
+    .comfort-course-banner__category {
+        position: absolute;
+        left: 1.25rem;
+        bottom: 1rem;
+        z-index: 1;
+        padding: .3rem .8rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .9);
+        color: $comfort-ink;
+        font-size: .8rem;
+        font-weight: 700;
+    }
+}
+
+// Course index drawer: a white card like the rest of the page.
+.drawer.drawer-left {
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: $comfort-radius;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+
+.drawer .courseindex .courseindex-item {
+    border-radius: .6rem;
+}
+
+.drawer .courseindex .courseindex-item.pageitem {
+    background-color: rgba($primary, .1);
+    color: var(--bs-emphasis-color);
+}
+
+// Login page: the shop's ink panel instead of a photo, and the form on a light surface with readable text.
+body.pagelayout-login #page .login-layout-left.col-lg-6 {
+    @include comfort-ink-hero;
+    position: relative;
+    overflow: hidden;
+    background-image:
+        radial-gradient(60rem 32rem at 88% -8%, rgba($primary, .45), transparent 60%),
+        radial-gradient(50rem 32rem at -8% 108%, rgba($comfort-glow, .32), transparent 60%),
+        linear-gradient(180deg, $comfort-ink, $comfort-ink-2);
+
+    &::before {
+        @include comfort-grid-lines;
+    }
+
+    // Boost labels its default photo as AI-generated; there is no photo here.
+    &::after {
+        content: none;
+    }
+}
+
+.login-layout-left-content.comfort-login-panel {
+    position: relative;
+    background: transparent;
+    box-shadow: none;
+    max-width: 30rem;
+    margin: auto;
+    padding: 3rem 2rem;
+    text-align: left;
+
+    .comfort-login-panel__mark {
+        width: 3.25rem;
+        height: 3.25rem;
+        margin-bottom: 1.75rem;
+        border-radius: 1rem;
+        @include comfort-mark;
+        box-shadow: 0 .8rem 2rem rgba($primary, .35);
+    }
+
+    h1,
+    .h1 {
+        color: #fff;
+        font-size: 2.8rem;
+        line-height: 1.08;
+    }
+
+    p {
+        color: #cbd5e1;
+        font-size: 1.1rem;
+    }
+
+    .comfort-login-panel__points {
+        margin: 1.75rem 0 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            padding: .35rem 0;
+            color: #e2e8f0;
+        }
+
+        li::before {
+            content: "";
+            flex: none;
+            width: .55rem;
+            height: .55rem;
+            border-radius: 50%;
+            background: lighten($primary, 25%);
+            box-shadow: 0 0 0 .3rem rgba($primary, .3);
+        }
+    }
+}
+
+body.pagelayout-login #page .login-layout-right {
+    background-color: var(--bs-body-bg);
+}
+
+body.pagelayout-login #page .login-container {
+    color: var(--bs-body-color);
+
+    h1,
+    h2,
+    .h1,
+    .h2,
+    .login-heading {
+        color: var(--bs-emphasis-color);
+    }
+
+    a:not(.btn) {
+        color: var(--bs-link-color);
+    }
+}
+
+// Before Moodle 5.3 the login page has one column: the card sits on the ink background.
+body.pagelayout-login #page:not(:has(.login-layout-left)) {
+    @include comfort-ink-hero;
+
+    .login-container,
+    .loginform {
+        border-radius: 1.5rem;
+        background: var(--bs-body-bg);
+        box-shadow: 0 2rem 4rem rgba(2, 6, 23, .4);
+    }
+}
+
+// Footer button and drawer toggles sit on light surfaces.
+.drawer-toggles .drawer-toggler .btn {
+    border-radius: .75rem;
+    box-shadow: 0 .25rem .75rem rgba(15, 23, 42, .12);
+}
+
+// Phones: the hero sits below the right drawer's toggle instead of under it.
+@include media-breakpoint-down(md) {
+    .pagelayout-mydashboard #page-header {
+        padding-right: 3.5rem;
+    }
+
+    .comfort-region--comfort-hero {
+        border-radius: 1.25rem;
+    }
+}

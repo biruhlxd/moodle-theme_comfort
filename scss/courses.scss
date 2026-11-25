@@ -1,0 +1,229 @@
+// Courses: the cards of the course lists, the progress strip under the course title and the course landing page.
+// Colours come from Bootstrap's variables.
+
+// Course lists (category pages, site home, search results): a grid of cards.
+.comfort-coursecards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.25rem;
+
+    // Paging bars and "view more" links take a row of their own.
+    > .paging,
+    > .pagination,
+    > nav {
+        grid-column: 1 / -1;
+    }
+}
+
+.comfort-coursecard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    border-radius: $comfort-radius;
+    background-color: $white;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    &:hover,
+    &:focus-within {
+        transform: translateY(-3px);
+        box-shadow: 0 1.4rem 2.8rem rgba(15, 23, 42, .09);
+    }
+
+    // Moodle's own course box rules do not apply to a card.
+    &.coursebox {
+        margin: 0;
+        padding: 0;
+    }
+
+    .comfort-coursecard__image {
+        position: relative;
+        display: block;
+        aspect-ratio: 16 / 9;
+        background-color: $comfort-ink;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .comfort-coursecard__category {
+        position: absolute;
+        left: .75rem;
+        bottom: .75rem;
+        max-width: calc(100% - 1.5rem);
+        padding: .2rem .7rem;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .92);
+        color: $comfort-ink;
+        font-size: .75rem;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .comfort-coursecard__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: .5rem;
+        padding: 1rem 1.1rem 1.1rem;
+    }
+
+    .comfort-coursecard__name {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1.35;
+
+        a {
+            color: var(--bs-emphasis-color);
+            text-decoration: none;
+
+            // The whole card is the link target; the image link is hidden from the keyboard and screen readers.
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+            }
+        }
+    }
+
+    .comfort-coursecard__summary {
+        margin: 0;
+        color: var(--bs-secondary-color);
+        font-size: .9rem;
+    }
+
+    .comfort-coursecard__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        margin-top: auto;
+        padding-top: .5rem;
+        color: var(--bs-secondary-color);
+        font-size: .82rem;
+    }
+
+    .comfort-coursecard__icons {
+        // Above the card-wide link, so the icons keep their tooltips.
+        position: relative;
+        z-index: 1;
+        margin-left: auto;
+        white-space: nowrap;
+    }
+}
+
+// The card is the positioning context of its card-wide link.
+.comfort-coursecard {
+    position: relative;
+}
+
+// Progress under the course title.
+.comfort-courseprogress {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: $comfort-radius;
+    background-color: $white;
+
+    .comfort-courseprogress__bar {
+        flex: 1 1 14rem;
+        min-width: 0;
+    }
+
+    .progress {
+        height: .6rem;
+        border-radius: 999px;
+    }
+
+    .comfort-courseprogress__next {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        min-width: 0;
+        max-width: 100%;
+
+        .btn {
+            flex-shrink: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .comfort-coursecard {
+        transition: none;
+
+        &:hover,
+        &:focus-within {
+            transform: none;
+        }
+    }
+}
+
+// Site home sections: featured courses and categories.
+.comfort-home {
+    margin: 2rem 0;
+
+    .comfort-home__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .5rem 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .comfort-home__title {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 800;
+    }
+
+    .comfort-home__categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+        gap: 1rem;
+        margin: 0;
+
+        a {
+            display: flex;
+            flex-direction: column;
+            gap: .15rem;
+            height: 100%;
+            padding: 1rem 1.1rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: $comfort-radius;
+            background-color: $white;
+            color: var(--bs-emphasis-color);
+            text-decoration: none;
+            transition: border-color .15s ease, box-shadow .15s ease;
+
+            &:hover,
+            &:focus {
+                border-color: $primary;
+                box-shadow: 0 .6rem 1.4rem rgba(15, 23, 42, .08);
+            }
+        }
+    }
+
+    .comfort-home__categoryname {
+        font-weight: 700;
+    }
+
+    .comfort-home__categorycount {
+        color: var(--bs-secondary-color);
+        font-size: .85rem;
+    }
+}
+
+// Moodle gives the course boxes of the site home rules of their own, by id.
+#page-site-index .comfort-coursecard.coursebox {
+    margin: 0;
+    padding: 0;
+}

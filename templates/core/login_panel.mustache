@@ -1,0 +1,48 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core/login_panel
+
+    Left panel of the split-screen login page (Moodle 5.3 and later): the site's name on the theme's ink background,
+    instead of Moodle's own welcome and statistics. Custom login instructions set by the site replace the default text.
+
+    Context variables required for this template:
+    * sitename - the site's short name
+    * leftinstructions - the site's login instructions as HTML, if any
+
+    Example context (json):
+    {
+        "sitename": "Riverbend",
+        "leftinstructions": ""
+    }
+}}
+<div class="login-layout-left-content comfort-login-panel">
+    <div class="comfort-login-panel__mark" aria-hidden="true"></div>
+    {{^leftinstructions}}
+        <p class="h1 mb-3">{{#str}} loginpanel_heading, theme_comfort, {{sitename}} {{/str}}</p>
+        <p class="mb-0">{{#str}} loginpanel_text, theme_comfort {{/str}}</p>
+        <ul class="comfort-login-panel__points">
+            <li>{{#str}} loginpanel_point1, theme_comfort {{/str}}</li>
+            <li>{{#str}} loginpanel_point2, theme_comfort {{/str}}</li>
+            <li>{{#str}} loginpanel_point3, theme_comfort {{/str}}</li>
+        </ul>
+    {{/leftinstructions}}
+    {{#leftinstructions}}
+        <p class="h1 mb-3">{{sitename}}</p>
+        <div>{{{leftinstructions}}}</div>
+    {{/leftinstructions}}
+</div>

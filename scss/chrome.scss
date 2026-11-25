@@ -1,0 +1,75 @@
+// Around every page: the site footer, the button in the navigation bar and the layouts of the login page.
+
+// Site footer: an ink band after the page.
+.comfort-footer {
+    margin-top: 3rem;
+    background-color: $comfort-ink;
+    color: #cbd5e1;
+
+    .comfort-footer__inner {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 1.5rem;
+    }
+
+    .comfort-footer__columns {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) repeat(auto-fit, minmax(9rem, 1fr));
+        gap: 2rem;
+
+        @include media-breakpoint-down(md) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+            .comfort-footer__about {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    .comfort-footer__name {
+        margin-bottom: .5rem;
+        color: #fff;
+        font-size: 1.15rem;
+        font-weight: 800;
+    }
+
+    .comfort-footer__about p:not(.comfort-footer__name) {
+        max-width: 28rem;
+    }
+
+    .comfort-footer__heading {
+        margin-bottom: .75rem;
+        color: #fff;
+        font-size: .8rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    ul {
+        margin: 0;
+    }
+
+    li {
+        padding: .2rem 0;
+    }
+
+    a {
+        color: #e2e8f0;
+        text-decoration: none;
+
+        &:hover,
+        &:focus {
+            color: #fff;
+            text-decoration: underline;
+        }
+    }
+
+    .comfort-footer__copyright {
+        margin: 2rem 0 0;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, .12);
+        color: #94a3b8;
+        font-size: .85rem;
+    }
+}

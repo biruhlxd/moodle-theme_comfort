@@ -1,0 +1,56 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_comfort/course_card
+
+    A course in a list of courses, as a card.
+
+    Context variables required for this template:
+    * id, type - the course id and the type of the list item (for Moodle's course list scripts)
+    * url, name (HTML), imageurl
+    * category, summary, teachers - plain text, each may be empty
+    * enrolicons - HTML, may be empty
+    * hidden - whether the course is hidden from learners
+
+    Example context (json):
+    {
+        "id": 2,
+        "type": 1,
+        "url": "#",
+        "name": "Workplace safety",
+        "imageurl": "https://example.com/course.png",
+        "category": "Staff training",
+        "summary": "What every new colleague needs to know in the first week.",
+        "teachers": "Ada Lovelace",
+        "enrolicons": "",
+        "hidden": false
+    }
+}}
+<div class="comfort-coursecard coursebox" data-courseid="{{id}}" data-type="{{type}}">
+    <a class="comfort-coursecard__image" href="{{url}}" tabindex="-1" aria-hidden="true" style="background-image: url('{{imageurl}}');">
+        {{#category}}<span class="comfort-coursecard__category">{{category}}</span>{{/category}}
+    </a>
+    <div class="comfort-coursecard__body">
+        <h3 class="comfort-coursecard__name coursename"><a class="aalink" href="{{url}}">{{{name}}}</a></h3>
+        {{#hidden}}<div><span class="badge bg-info text-white">{{#str}} hiddenfromstudents {{/str}}</span></div>{{/hidden}}
+        {{#summary}}<p class="comfort-coursecard__summary">{{{summary}}}</p>{{/summary}}
+        <div class="comfort-coursecard__foot">
+            {{#teachers}}<span class="comfort-coursecard__teachers">{{teachers}}</span>{{/teachers}}
+            {{#enrolicons}}<span class="comfort-coursecard__icons">{{{enrolicons}}}</span>{{/enrolicons}}
+        </div>
+    </div>
+</div>

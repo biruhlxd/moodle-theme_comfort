@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>fonts</location>
+    <name>Manrope</name>
+    <description>The Manrope typeface (variable font, weights 200 to 800), used for all text.</description>
+    <version>variable</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/sharanda/manrope</repository>
+    <copyrights>
+      <copyright>2018 The Manrope Project Authors</copyright>
+    </copyrights>
+  </library>
+</libraries>
