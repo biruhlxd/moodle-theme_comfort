@@ -29,6 +29,49 @@ namespace theme_comfort\output;
  */
 class core_renderer extends \theme_boost\output\core_renderer {
     /**
+     * HTML attributes, plus Bootstrap's colour mode when the dark scheme is chosen.
+     *
+     * Setting it on the server means the page is dark from the first paint, with no flash of light content.
+     *
+     * @return string
+     */
+    public function htmlattributes() {
+        $attributes = parent::htmlattributes();
+        if (\theme_comfort\comfort::colour_scheme() === 'dark') {
+            $attributes .= ' data-bs-theme="dark"';
+        }
+        return $attributes;
+    }
+
+    /**
+     * Head HTML. For the "follow the device" scheme, a two-line script switches to dark before the page paints.
+     *
+     * @return string
+     */
+    public function standard_head_html() {
+        $output = parent::standard_head_html();
+        if (\theme_comfort\comfort::colour_scheme() === 'auto') {
+            $output .= '<meta name="color-scheme" content="light dark">' .
+                '<script>if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {' .
+                'document.documentElement.setAttribute("data-bs-theme", "dark");}</script>';
+        }
+        return $output;
+    }
+
+    /**
+     * Body attributes, plus the classes for the current user's comfort settings.
+     *
+     * @param string|array $additionalclasses
+     * @return string
+     */
+    public function body_attributes($additionalclasses = []) {
+        if (!is_array($additionalclasses)) {
+            $additionalclasses = explode(' ', $additionalclasses);
+        }
+        return parent::body_attributes(array_merge($additionalclasses, \theme_comfort\comfort::body_classes()));
+    }
+
+    /**
      * The site footer, after the page.
      *
      * @return string

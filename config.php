@@ -44,6 +44,7 @@ $THEME->scss = function ($theme) {
 };
 $THEME->prescsscallback = 'theme_comfort_get_pre_scss';
 $THEME->extrascsscallback = 'theme_comfort_get_extra_scss';
+$THEME->csspostprocess = 'theme_comfort_process_css';
 
 // Layouts that carry the extra regions. They use Boost's own drawers layout file ('theme' => 'boost')
 // rather than a copy, so Boost's chrome stays correct across Moodle releases; the regions are added

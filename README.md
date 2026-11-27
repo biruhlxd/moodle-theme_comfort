@@ -20,6 +20,11 @@ plugins. A zip with the single top-level folder Moodle expects can be built with
 - **Site footer.** The name of the site with an about text, up to three columns of links and a copyright line.
 - **Extra block regions.** Hero, top and bottom regions on the front page, dashboard, My courses, course and
   category pages, added without copying Boost's layout, so Boost updates keep working.
+- **Dark mode.** Light, dark or follow the device, as a site default that each person can change. Dark is set on
+  the server, so pages do not flash light first.
+- **Comfort settings.** Each person can choose larger text, easier reading, high contrast, reduced motion and a
+  focus mode, from Preferences > Comfort settings. When the Comfort Mode plugin (`local_comfortmode`) is installed,
+  the theme leaves these to it and keeps only the colour scheme, so people see one set of options.
 - **Quick setup, export and import.** One page that asks a few questions and sets up the site home and the footer;
   the settings of the theme as a file, to keep a copy or to use them on another site.
 

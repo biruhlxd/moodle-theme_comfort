@@ -481,3 +481,79 @@ body.pagelayout-login #page:not(:has(.login-layout-left)) {
         border-radius: 1.25rem;
     }
 }
+
+// Dark scheme: the same design on ink surfaces.
+[data-bs-theme="dark"] {
+    --bs-body-bg: #{$comfort-ink};
+    --bs-body-bg-rgb: 11, 18, 32;
+    --bs-tertiary-bg: #111a2e;
+    --bs-tertiary-bg-rgb: 17, 26, 46;
+    --bs-secondary-bg: #16213a;
+    --bs-secondary-bg-rgb: 22, 33, 58;
+    --bs-border-color: #1f2a44;
+
+    body,
+    #page,
+    #page.drawers .main-inner {
+        background-color: $comfort-ink;
+    }
+
+    .course-content .course-section,
+    .course-content .section.main,
+    .course-content .course-section .section-item {
+        background-color: #111a2e;
+    }
+
+    .activity-item {
+        background-color: $comfort-ink;
+    }
+
+    // Moodle underlines links in the content in the dark scheme; titles of sections, activities and courses are
+    // headings that link, so they are left plain. The :not() list matches Moodle's rule so this one wins.
+    #region-main .course-section .sectionname a#{$comfort-link-not},
+    #region-main .activityname a#{$comfort-link-not},
+    #region-main a.aalink#{$comfort-link-not},
+    #region-main a.coursename#{$comfort-link-not},
+    .courseindex .courseindex-link {
+        text-decoration: none;
+    }
+
+    // Links that are a whole table cell or a breadcrumb step are not in running text, so they need no underline to
+    // be told apart (links in sentences keep Moodle's underline).
+    #region-main td > a#{$comfort-link-not},
+    #region-main th > a#{$comfort-link-not},
+    #region-main th > div > a#{$comfort-link-not},
+    #page-header .breadcrumb a#{$comfort-link-not},
+    #page-navbar .breadcrumb a#{$comfort-link-not} {
+        text-decoration: none;
+    }
+
+    .card,
+    .block.card,
+    .comfort-card {
+        background-color: #111a2e;
+    }
+
+    .comfort-region .block.card {
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    .drawer.drawer-left {
+        background-color: #111a2e;
+    }
+
+    .navbar.fixed-top {
+        background-color: rgba($comfort-ink, .88) !important; /* stylelint-disable-line declaration-no-important */
+        border-bottom-color: #1f2a44;
+    }
+
+    .comfort-region--comfort-hero {
+        box-shadow: 0 0 0 1px #1f2a44;
+    }
+
+    .comfort-card a:not(.btn),
+    .block .card-body a:not(.btn) {
+        text-decoration: none;
+    }
+}

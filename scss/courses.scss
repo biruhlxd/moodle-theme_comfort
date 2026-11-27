@@ -227,3 +227,20 @@
     margin: 0;
     padding: 0;
 }
+
+.comfort-reducemotion .comfort-coursecard {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+        transform: none;
+    }
+}
+
+[data-bs-theme="dark"] {
+    .comfort-coursecard,
+    .comfort-courseprogress,
+    .comfort-home .comfort-home__categories a {
+        background-color: #111a2e;
+    }
+}
