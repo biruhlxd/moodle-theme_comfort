@@ -1,5 +1,13 @@
 # Changes
 
+## 1.1.0 (2026-11-27)
+- Dark mode: light, dark or follow the device, as a site default (Colour scheme) and a choice for each person.
+- Comfort settings for each person: text size, easier reading, high contrast, reduce motion and focus mode, on
+  Preferences > Comfort settings. With Comfort Mode (local_comfortmode) installed, only the colour scheme is offered
+  here and the other options are left to Comfort Mode.
+- The colour scheme is included in the settings export and import.
+- Privacy: the theme now stores these choices as user preferences, and exports them.
+
 ## 1.0.0 (2026-11-25)
 - First release of Comfort: style kits Comfort, Ocean and Graphite; brand and accent colours, font and raw SCSS;
   hero, top and bottom block regions; site home welcome and branded login page; course cards; site home sections

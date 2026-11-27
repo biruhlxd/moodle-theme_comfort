@@ -59,6 +59,7 @@ class settings_transfer {
         $bool = [self::TYPE_BOOL];
         return [
             'stylekit' => [self::TYPE_CHOICE, array_keys(theme_comfort_style_kits())],
+            'colourscheme' => [self::TYPE_CHOICE, comfort::SCHEMES],
             'brandcolor' => [self::TYPE_COLOUR],
             'accentcolor' => [self::TYPE_COLOUR],
             'fontfamily' => [self::TYPE_RAW],

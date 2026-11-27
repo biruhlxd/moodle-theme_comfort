@@ -179,3 +179,78 @@ p a:not(.btn) {
     background-color: var(--bs-body-bg);
     color: var(--bs-body-color);
 }
+
+// Comfort settings (theme_comfort\comfort). Each class is added to <body> only for users who chose it.
+
+// Text size scales the root font size, so everything sized in rem grows with it.
+html:has(body.comfort-text-115) {
+    font-size: 115%;
+}
+
+html:has(body.comfort-text-130) {
+    font-size: 130%;
+}
+
+body.comfort-easyread {
+    font-family: Verdana, Tahoma, "Segoe UI", sans-serif;
+    letter-spacing: .03em;
+    word-spacing: .12em;
+    line-height: 1.75;
+
+    p,
+    li {
+        max-width: 70ch;
+    }
+}
+
+body.comfort-contrast {
+    --bs-body-color: #000;
+    --bs-secondary-color: #1f2937;
+    --bs-border-color: #4b5563;
+
+    .text-muted {
+        color: #1f2937 !important; /* stylelint-disable-line declaration-no-important */
+    }
+
+    a:not(.btn):not(.nav-link):not(.dropdown-item) {
+        text-decoration: underline;
+    }
+
+    :focus-visible {
+        outline: 3px solid #000;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 5px #fde047;
+    }
+}
+
+body.comfort-reducemotion {
+    *,
+    *::before,
+    *::after {
+        animation: none !important; /* stylelint-disable-line declaration-no-important */
+        transition: none !important; /* stylelint-disable-line declaration-no-important */
+        scroll-behavior: auto !important; /* stylelint-disable-line declaration-no-important */
+    }
+}
+
+// Focus mode hides Boost's drawers, their toggles and the footer, and narrows the content column.
+body.comfort-focus {
+    .drawer,
+    .drawer-toggles,
+    #page-footer {
+        display: none !important; /* stylelint-disable-line declaration-no-important */
+    }
+
+    #page.drawers {
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #topofscroll {
+        max-width: 60rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
