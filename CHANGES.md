@@ -1,5 +1,10 @@
 # Changes
 
+## 1.2.0 (2026-11-28)
+- A moon/sun button in the navigation bar switches between light and dark in one click, for everyone: guests and
+  visitors who are not logged in too (their choice is kept in a cookie for a year). It can be turned off in the
+  theme settings (Light/dark switch).
+
 ## 1.1.0 (2026-11-27)
 - Dark mode: light, dark or follow the device, as a site default (Colour scheme) and a choice for each person.
 - Comfort settings for each person: text size, easier reading, high contrast, reduce motion and focus mode, on

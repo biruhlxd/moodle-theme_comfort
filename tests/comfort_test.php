@@ -118,8 +118,32 @@ final class comfort_test extends \advanced_testcase {
      */
     public function test_colour_scheme_guest(): void {
         $this->resetAfterTest();
+        unset($_COOKIE[comfort::COOKIE]);
         set_config('colourscheme', 'dark', 'theme_comfort');
-        $this->assertSame('dark', comfort::colour_scheme(guest_user()));
+        $this->setGuestUser();
+        $this->assertSame('dark', comfort::colour_scheme());
+
+        comfort::set_colour_scheme('light');
+        $this->assertSame('light', comfort::colour_scheme());
+        $this->assertNull(get_user_preferences(comfort::PREF_COLOURSCHEME));
+
+        // Another visitor's request does not read this cookie for a different user.
+        $user = $this->getDataGenerator()->create_user();
+        $this->assertSame('dark', comfort::colour_scheme($user));
+        unset($_COOKIE[comfort::COOKIE]);
+    }
+
+    /**
+     * Logged-in users who use the switch keep the choice in their preferences.
+     */
+    public function test_set_colour_scheme_user(): void {
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        comfort::set_colour_scheme('dark');
+        $this->assertSame('dark', get_user_preferences(comfort::PREF_COLOURSCHEME));
+        $this->assertArrayNotHasKey(comfort::COOKIE, $_COOKIE);
+        $this->assertSame('dark', comfort::colour_scheme());
     }
 
     /**

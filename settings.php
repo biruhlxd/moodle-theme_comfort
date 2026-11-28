@@ -77,6 +77,12 @@ if ($ADMIN->fulltree) {
         'light',
         $schemes
     ));
+    $page->add(new admin_setting_configcheckbox(
+        'theme_comfort/colourschemeswitch',
+        get_string('colourschemeswitch', 'theme_comfort'),
+        get_string('colourschemeswitch_desc', 'theme_comfort'),
+        1
+    ));
 
     $setting = new admin_setting_configcolourpicker(
         'theme_comfort/brandcolor',

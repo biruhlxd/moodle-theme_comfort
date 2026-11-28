@@ -153,6 +153,22 @@ h4,
     border-radius: .6rem;
 }
 
+// Light/dark switch in the navigation bar: both links are in the page, the one that fits the current scheme shows.
+.navbar .comfort-schemeswitches {
+    display: flex;
+    align-items: center;
+}
+
+.comfort-schemeswitch {
+    padding: 0 .5rem;
+}
+
+// The navbar's own link rules set display, so these match more than they do.
+html:not([data-bs-theme="dark"]) .comfort-schemeswitches .nav-link.comfort-schemeswitch-light,
+html[data-bs-theme="dark"] .comfort-schemeswitches .nav-link.comfort-schemeswitch-dark {
+    display: none;
+}
+
 // Cards: Moodle's blocks, course cards, sections and activities share the shop's card.
 .card,
 .block.card {

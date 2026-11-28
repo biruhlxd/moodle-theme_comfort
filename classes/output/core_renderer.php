@@ -59,6 +59,43 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * The navigation bar: the light/dark switch before what plugins add.
+     *
+     * @return string
+     */
+    public function navbar_plugin_output() {
+        return $this->colour_scheme_switch() . parent::navbar_plugin_output();
+    }
+
+    /**
+     * The light/dark switch, for everyone including visitors. Both links are output and the stylesheet shows the
+     * one that fits the page, so it is right when the scheme follows the device too.
+     *
+     * @return string
+     */
+    protected function colour_scheme_switch(): string {
+        if (!\theme_comfort\comfort::switch_enabled() || during_initial_install()) {
+            return '';
+        }
+        $html = '';
+        foreach (['dark' => 'moon', 'light' => 'sun'] as $scheme => $icon) {
+            $url = new \moodle_url('/theme/comfort/colourscheme.php', [
+                'scheme' => $scheme,
+                'sesskey' => sesskey(),
+                'returnurl' => $this->page->url->out_as_local_url(false),
+            ]);
+            $label = get_string('switchto' . $scheme, 'theme_comfort');
+            $html .= \html_writer::link(
+                $url,
+                \html_writer::tag('i', '', ['class' => 'icon fa fa-' . $icon . ' fa-fw', 'aria-hidden' => 'true']) .
+                    \html_writer::span($label, 'visually-hidden'),
+                ['class' => 'nav-link comfort-schemeswitch comfort-schemeswitch-' . $scheme, 'title' => $label]
+            );
+        }
+        return \html_writer::div($html, 'popover-region comfort-schemeswitches');
+    }
+
+    /**
      * Body attributes, plus the classes for the current user's comfort settings.
      *
      * @param string|array $additionalclasses
