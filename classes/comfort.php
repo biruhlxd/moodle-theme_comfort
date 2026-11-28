@@ -41,6 +41,9 @@ class comfort {
     /** @var string Preference holding the colour scheme: default, light, dark or auto. */
     const PREF_COLOURSCHEME = 'theme_comfort_colourscheme';
 
+    /** @var string The cookie that holds the colour scheme of visitors who are not logged in and guests. */
+    const COOKIE = 'MoodleComfortScheme';
+
     /** @var string[] Colour schemes a site can default to. */
     const SCHEMES = ['light', 'dark', 'auto'];
 
@@ -141,11 +144,53 @@ class comfort {
         $user = $user ?? $USER;
         if (!empty($user->id) && !isguestuser($user)) {
             $choice = get_user_preferences(self::PREF_COLOURSCHEME, 'default', $user);
-            if (in_array($choice, self::SCHEMES, true)) {
-                return $choice;
-            }
+        } else if ((int) ($user->id ?? 0) === (int) ($USER->id ?? 0)) {
+            // Only the visitor making this request has their choice here.
+            $choice = $_COOKIE[self::COOKIE] ?? '';
+        }
+        if (isset($choice) && in_array($choice, self::SCHEMES, true)) {
+            return $choice;
         }
         $site = get_config('theme_comfort', 'colourscheme');
         return in_array($site, self::SCHEMES, true) ? $site : 'light';
+    }
+
+    /**
+     * Keep a colour scheme for the current user: in their preferences, or in a cookie for a year for visitors who are
+     * not logged in and guests.
+     *
+     * @param string $scheme light, dark or auto
+     */
+    public static function set_colour_scheme(string $scheme): void {
+        global $CFG;
+        if (!in_array($scheme, self::SCHEMES, true)) {
+            throw new \coding_exception('Unknown colour scheme: ' . $scheme);
+        }
+        if (isloggedin() && !isguestuser()) {
+            set_user_preference(self::PREF_COLOURSCHEME, $scheme);
+            return;
+        }
+        $_COOKIE[self::COOKIE] = $scheme;
+        if ((defined('PHPUNIT_TEST') && PHPUNIT_TEST) || headers_sent()) {
+            return;
+        }
+        setcookie(self::COOKIE, $scheme, [
+            'expires' => time() + YEARSECS,
+            'path' => empty($CFG->sessioncookiepath) ? '/' : $CFG->sessioncookiepath,
+            'domain' => $CFG->sessioncookiedomain ?? '',
+            'secure' => is_https(),
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+    }
+
+    /**
+     * Whether the light/dark switch is shown in the navigation bar.
+     *
+     * @return bool
+     */
+    public static function switch_enabled(): bool {
+        $enabled = get_config('theme_comfort', 'colourschemeswitch');
+        return $enabled === false || !empty($enabled);
     }
 }
