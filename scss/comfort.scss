@@ -1,4 +1,4 @@
-// Comfort: the look of the theme, shared with edtechtools.shop. Manrope, an ink hero with soft glows in the brand
+// Comfort: the look of the theme. Manrope, an ink hero with soft glows in the brand
 // colours, rounded cards on a soft grey page, and calm, readable surfaces. Every colour comes from Bootstrap's
 // variables and custom properties, so style kits and brand colours follow.
 
@@ -19,7 +19,7 @@ $comfort-radius-sm: .75rem;
 $comfort-glow: #7c3aed;
 $comfort-link-not: ":not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link)";
 
-// The brand mark: a rounded square in the brand colour with a white spark, as on edtechtools.shop.
+// The brand mark: a rounded square in the brand colour with a white spark.
 @mixin comfort-mark {
     background:
         url([[pix:theme|spark]]) center / 58% no-repeat,
