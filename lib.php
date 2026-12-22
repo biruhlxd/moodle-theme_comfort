@@ -77,11 +77,15 @@ function theme_comfort_get_main_scss_content($theme): string {
     global $CFG;
     require_once($CFG->dirroot . '/theme/boost/lib.php');
     $scss = theme_boost_get_main_scss_content(theme_config::load('boost'));
-    return $scss . "\n" . file_get_contents(__DIR__ . '/scss/post.scss') . "\n"
-        . file_get_contents(__DIR__ . '/scss/comfort.scss') . "\n"
-        . file_get_contents(__DIR__ . '/scss/courses.scss') . "\n"
-        . file_get_contents(__DIR__ . '/scss/chrome.scss') . "\n"
-        . file_get_contents(__DIR__ . '/scss/dark.scss');
+    $files = ['post', 'comfort', 'courses', 'chrome', 'dark'];
+    if (!\theme_comfort\comfort::dark_supported()) {
+        // Moodle 4.5: Bootstrap 4, so first what the theme uses from Bootstrap 5, and no dark scheme.
+        $files = ['compat45', 'post', 'comfort', 'courses', 'chrome'];
+    }
+    foreach ($files as $file) {
+        $scss .= "\n" . file_get_contents(__DIR__ . '/scss/' . $file . '.scss');
+    }
+    return $scss;
 }
 
 /**
@@ -123,6 +127,10 @@ function theme_comfort_extend_navigation_user_settings(
     if (isguestuser() || (int) $user->id !== (int) $USER->id || $PAGE->theme->name !== 'comfort') {
         return;
     }
+    // With Comfort Mode installed the page holds only the colour scheme, which Moodle 4.5 does not have.
+    if (\theme_comfort\comfort::comfortmode_installed() && !\theme_comfort\comfort::dark_supported()) {
+        return;
+    }
     $navigation->add(
         get_string('comfortsettings', 'theme_comfort'),
         new moodle_url('/theme/comfort/comfort.php'),
@@ -154,6 +162,9 @@ function theme_comfort_light_border_colours(): array {
  * @return string
  */
 function theme_comfort_process_css($css, $theme): string {
+    if (!\theme_comfort\comfort::dark_supported()) {
+        return $css;
+    }
     return $css . theme_comfort_dark_border_overrides($css);
 }
 

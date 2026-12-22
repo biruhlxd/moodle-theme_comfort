@@ -1,5 +1,10 @@
 # Changes
 
+## 1.3.0 (2026-12-22)
+- Moodle 4.5 support. Moodle 4.5 runs Bootstrap 4, so there the theme is light only: the colour scheme settings, the
+  light/dark switch and the colour scheme choice in Comfort settings are not shown. Moodle 5.0 to 5.3 are unchanged.
+- The settings export now includes the light/dark switch setting.
+
 ## 1.2.0 (2026-11-28)
 - A moon/sun button in the navigation bar switches between light and dark in one click, for everyone: guests and
   visitors who are not logged in too (their choice is kept in a cookie for a year). It can be turned off in the

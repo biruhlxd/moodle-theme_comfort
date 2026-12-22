@@ -66,23 +66,26 @@ if ($ADMIN->fulltree) {
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
-    $schemes = [];
-    foreach (\theme_comfort\comfort::SCHEMES as $scheme) {
-        $schemes[$scheme] = get_string('colourscheme_' . $scheme, 'theme_comfort');
+    // Moodle 4.5 has no dark scheme, so nothing to choose there.
+    if (\theme_comfort\comfort::dark_supported()) {
+        $schemes = [];
+        foreach (\theme_comfort\comfort::SCHEMES as $scheme) {
+            $schemes[$scheme] = get_string('colourscheme_' . $scheme, 'theme_comfort');
+        }
+        $page->add(new admin_setting_configselect(
+            'theme_comfort/colourscheme',
+            get_string('colourscheme', 'theme_comfort'),
+            get_string('colourscheme_desc', 'theme_comfort'),
+            'light',
+            $schemes
+        ));
+        $page->add(new admin_setting_configcheckbox(
+            'theme_comfort/colourschemeswitch',
+            get_string('colourschemeswitch', 'theme_comfort'),
+            get_string('colourschemeswitch_desc', 'theme_comfort'),
+            1
+        ));
     }
-    $page->add(new admin_setting_configselect(
-        'theme_comfort/colourscheme',
-        get_string('colourscheme', 'theme_comfort'),
-        get_string('colourscheme_desc', 'theme_comfort'),
-        'light',
-        $schemes
-    ));
-    $page->add(new admin_setting_configcheckbox(
-        'theme_comfort/colourschemeswitch',
-        get_string('colourschemeswitch', 'theme_comfort'),
-        get_string('colourschemeswitch_desc', 'theme_comfort'),
-        1
-    ));
 
     $setting = new admin_setting_configcolourpicker(
         'theme_comfort/brandcolor',

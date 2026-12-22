@@ -1,0 +1,46 @@
+// Moodle 4.5 only. Moodle 4.5 runs Bootstrap 4.6 and the rest of this theme is written for Bootstrap 5.3 (Moodle 5.0
+// and later). This supplies what the theme uses from Bootstrap 5: a function and the light-scheme CSS variables, and
+// makes body text and buttons read those variables as Bootstrap 5 does, so the theme's own rules (and the high
+// contrast setting) work unchanged.
+
+@function color-contrast($color) {
+    @return color-yiq($color);
+}
+
+@function comfort-rgb($color) {
+    @return #{red($color)}, #{green($color)}, #{blue($color)};
+}
+
+:root {
+    --bs-primary: #{$primary};
+    --bs-secondary: #{$secondary};
+    --bs-body-color: #{$body-color};
+    --bs-body-bg: #{$body-bg};
+    --bs-body-bg-rgb: #{comfort-rgb($body-bg)};
+    --bs-emphasis-color: #{$black};
+    --bs-secondary-color: #{rgba($body-color, .75)};
+    --bs-secondary-bg: #{$gray-200};
+    --bs-secondary-bg-rgb: #{comfort-rgb($gray-200)};
+    --bs-tertiary-bg: #{$gray-100};
+    --bs-tertiary-bg-rgb: #{comfort-rgb($gray-100)};
+    --bs-border-color: #{$border-color};
+    --bs-border-radius-lg: #{$border-radius-lg};
+    --bs-link-color: #{$link-color};
+}
+
+body {
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+}
+
+.btn {
+    font-weight: var(--bs-btn-font-weight, #{$btn-font-weight});
+    border-radius: var(--bs-btn-border-radius, #{$btn-border-radius});
+}
+
+// Moodle 4.5 pads and shadows the login container like a card, so the login form inside it must not be a second one.
+body.pagelayout-login #page:not(:has(.login-layout-left)) .login-container .loginform {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
