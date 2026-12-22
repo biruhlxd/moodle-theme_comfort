@@ -134,13 +134,32 @@ class comfort {
     }
 
     /**
-     * The colour scheme to use: the user's own choice, or the site default.
+     * Whether this Moodle can show the dark scheme. It needs Bootstrap 5.3's colour modes, which Moodle has from 5.0;
+     * on Moodle 4.5 (Bootstrap 4) the theme is light only.
+     *
+     * The code on disk decides, not the database, so the stylesheet is right during an upgrade from 4.5 too.
+     *
+     * @return bool
+     */
+    public static function dark_supported(): bool {
+        static $supported = null;
+        if ($supported === null) {
+            $supported = version_compare((string) moodle_major_version(true), '5.0', '>=');
+        }
+        return $supported;
+    }
+
+    /**
+     * The colour scheme to use: the user's own choice, or the site default. Always light on Moodle 4.5.
      *
      * @param \stdClass|null $user Defaults to the current user.
      * @return string light, dark or auto
      */
     public static function colour_scheme(?\stdClass $user = null): string {
         global $USER;
+        if (!self::dark_supported()) {
+            return 'light';
+        }
         $user = $user ?? $USER;
         if (!empty($user->id) && !isguestuser($user)) {
             $choice = get_user_preferences(self::PREF_COLOURSCHEME, 'default', $user);
@@ -190,6 +209,9 @@ class comfort {
      * @return bool
      */
     public static function switch_enabled(): bool {
+        if (!self::dark_supported()) {
+            return false;
+        }
         $enabled = get_config('theme_comfort', 'colourschemeswitch');
         return $enabled === false || !empty($enabled);
     }

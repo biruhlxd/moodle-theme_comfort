@@ -56,8 +56,10 @@ $form->set_data($current);
 if ($form->is_cancelled()) {
     redirect($returnurl);
 } else if ($data = $form->get_data()) {
-    $scheme = (string) $data->{comfort::PREF_COLOURSCHEME};
-    set_user_preference(comfort::PREF_COLOURSCHEME, in_array($scheme, comfort::SCHEMES, true) ? $scheme : 'default');
+    if (comfort::dark_supported()) {
+        $scheme = (string) $data->{comfort::PREF_COLOURSCHEME};
+        set_user_preference(comfort::PREF_COLOURSCHEME, in_array($scheme, comfort::SCHEMES, true) ? $scheme : 'default');
+    }
     if (!$schemeonly) {
         $size = (int) $data->{comfort::PREF_TEXTSIZE};
         set_user_preference(comfort::PREF_TEXTSIZE, in_array($size, comfort::TEXTSIZES, true) ? $size : 100);

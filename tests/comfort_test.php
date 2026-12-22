@@ -92,6 +92,9 @@ final class comfort_test extends \advanced_testcase {
      * The user's own scheme wins; otherwise the site default; invalid values fall back safely.
      */
     public function test_colour_scheme(): void {
+        if (!comfort::dark_supported()) {
+            $this->markTestSkipped('Moodle 4.5 has no dark scheme.');
+        }
         $this->resetAfterTest();
         $user = $this->getDataGenerator()->create_user();
 
@@ -117,6 +120,9 @@ final class comfort_test extends \advanced_testcase {
      * Guests always get the site default.
      */
     public function test_colour_scheme_guest(): void {
+        if (!comfort::dark_supported()) {
+            $this->markTestSkipped('Moodle 4.5 has no dark scheme.');
+        }
         $this->resetAfterTest();
         unset($_COOKIE[comfort::COOKIE]);
         set_config('colourscheme', 'dark', 'theme_comfort');
@@ -137,6 +143,9 @@ final class comfort_test extends \advanced_testcase {
      * Logged-in users who use the switch keep the choice in their preferences.
      */
     public function test_set_colour_scheme_user(): void {
+        if (!comfort::dark_supported()) {
+            $this->markTestSkipped('Moodle 4.5 has no dark scheme.');
+        }
         $this->resetAfterTest();
         $user = $this->getDataGenerator()->create_user();
         $this->setUser($user);
@@ -144,6 +153,24 @@ final class comfort_test extends \advanced_testcase {
         $this->assertSame('dark', get_user_preferences(comfort::PREF_COLOURSCHEME));
         $this->assertArrayNotHasKey(comfort::COOKIE, $_COOKIE);
         $this->assertSame('dark', comfort::colour_scheme());
+    }
+
+    /**
+     * Moodle 4.5 is always light, whatever the site or the user chose, has no switch and no dark-scheme CSS.
+     */
+    public function test_light_only_on_moodle_45(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/comfort/lib.php');
+        if (comfort::dark_supported()) {
+            $this->markTestSkipped('Moodle 5.0 and later have the dark scheme.');
+        }
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        set_config('colourscheme', 'auto', 'theme_comfort');
+        set_user_preference(comfort::PREF_COLOURSCHEME, 'dark', $user);
+        $this->assertSame('light', comfort::colour_scheme($user));
+        $this->assertFalse(comfort::switch_enabled());
+        $this->assertSame('.a{border:1px solid #dee2e6}', theme_comfort_process_css('.a{border:1px solid #dee2e6}', null));
     }
 
     /**

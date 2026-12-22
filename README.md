@@ -1,6 +1,6 @@
 # theme_comfort
 
-Comfort, a Boost child theme for Moodle 5.0 to 5.3. Plugin folder name: `theme/comfort`.
+Comfort, a Boost child theme for Moodle 4.5 to 5.3. Plugin folder name: `theme/comfort`.
 
 To install, put the theme in `theme/comfort` or upload its zip through Site administration > Plugins > Install
 plugins. A zip with the single top-level folder Moodle expects can be built with
@@ -21,7 +21,8 @@ plugins. A zip with the single top-level folder Moodle expects can be built with
 - **Extra block regions.** Hero, top and bottom regions on the front page, dashboard, My courses, course and
   category pages, added without copying Boost's layout, so Boost updates keep working.
 - **Dark mode.** Light, dark or follow the device, as a site default that each person can change. Dark is set on
-  the server, so pages do not flash light first.
+  the server, so pages do not flash light first. Dark mode needs Moodle 5.0 or later (Bootstrap 5.3); on Moodle 4.5
+  the theme is light only.
 - **Comfort settings.** Each person can choose larger text, easier reading, high contrast, reduced motion and a
   focus mode, from Preferences > Comfort settings. When the Comfort Mode plugin (`local_comfortmode`) is installed,
   the theme leaves these to it and keeps only the colour scheme, so people see one set of options.

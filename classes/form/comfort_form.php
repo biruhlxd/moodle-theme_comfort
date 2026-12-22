@@ -46,12 +46,14 @@ class comfort_form extends \moodleform {
             $mform->setType(comfort::PREF_TEXTSIZE, PARAM_INT);
         }
 
-        $schemes = ['default' => get_string('colourscheme_default', 'theme_comfort')];
-        foreach (comfort::SCHEMES as $scheme) {
-            $schemes[$scheme] = get_string('colourscheme_' . $scheme, 'theme_comfort');
+        if (comfort::dark_supported()) {
+            $schemes = ['default' => get_string('colourscheme_default', 'theme_comfort')];
+            foreach (comfort::SCHEMES as $scheme) {
+                $schemes[$scheme] = get_string('colourscheme_' . $scheme, 'theme_comfort');
+            }
+            $mform->addElement('select', comfort::PREF_COLOURSCHEME, get_string('colourscheme', 'theme_comfort'), $schemes);
+            $mform->setType(comfort::PREF_COLOURSCHEME, PARAM_ALPHA);
         }
-        $mform->addElement('select', comfort::PREF_COLOURSCHEME, get_string('colourscheme', 'theme_comfort'), $schemes);
-        $mform->setType(comfort::PREF_COLOURSCHEME, PARAM_ALPHA);
 
         $labels = $schemeonly ? [] : [
             comfort::PREF_EASYREAD => 'easyread',
